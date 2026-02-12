@@ -1,0 +1,111 @@
+services:
+  # ===== CATALOG DATABASE =====
+  catalog-db:
+    image: mysql:8.0
+    container_name: catalog-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: mypassword
+      MYSQL_DATABASE: catalogdb
+      MYSQL_USER: cataloguser
+      MYSQL_PASSWORD: catalogpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - catalog-mysql-data:/var/lib/mysql
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pmypassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ===== CATALOG API =====
+  catalog-api:
+    build:
+      context: .
+      dockerfile: Catalog.API/Dockerfile
+    container_name: catalog-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Server=catalog-db;Port=3306;Database=catalogdb;User=cataloguser;Password=catalogpass;
+    ports:
+      - "5001:8080"
+    depends_on:
+      catalog-db:
+        condition: service_healthy
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  # ===== ORDERS DATABASE =====
+  orders-db:
+    image: mysql:8.0
+    container_name: orders-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: mypassword
+      MYSQL_DATABASE: ordersdb
+      MYSQL_USER: ordersuser
+      MYSQL_PASSWORD: orderspass
+    ports:
+      - "3308:3306"
+    volumes:
+      - orders-mysql-data:/var/lib/mysql
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pmypassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ===== ORDERS API =====
+  orders-api:
+    build:
+      context: .
+      dockerfile: Orders.API/Dockerfile
+    container_name: orders-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Server=orders-db;Port=3306;Database=ordersdb;User=ordersuser;Password=orderspass;
+      - Services__CatalogApi=http://catalog-api:8080
+    ports:
+      - "5002:8080"
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      catalog-api:
+        condition: service_started
+    networks:
+      - ecommerce-network
+    restart: unless-stopped
+
+  # ===== PHPMYADMIN (Optionnel) =====
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ecommerce-phpmyadmin
+    environment:
+      PMA_HOSTS: catalog-db,orders-db
+      PMA_USER: root
+      PMA_PASSWORD: mypassword
+    ports:
+      - "8080:80"
+    depends_on:
+      - catalog-db
+      - orders-db
+    networks:
+      - ecommerce-network
+
+volumes:
+  catalog-mysql-data:
+    driver: local
+  orders-mysql-data:
+    driver: local
+
+networks:
+  ecommerce-network:
+    driver: bridge
