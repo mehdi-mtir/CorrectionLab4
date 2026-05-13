@@ -124,3 +124,4 @@ E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Orders.A
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Orders.API\obj\Debug\net9.0\Orders.API.pdb
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Orders.API\obj\Debug\net9.0\Orders.API.genruntimeconfig.cache
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Orders.API\obj\Debug\net9.0\ref\Orders.API.dll
+E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Orders.API\obj\Debug\net9.0\Orders.API.sourcelink.json

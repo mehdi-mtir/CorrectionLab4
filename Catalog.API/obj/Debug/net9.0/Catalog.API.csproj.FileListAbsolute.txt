@@ -120,3 +120,4 @@ E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Catalog.
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Catalog.API\obj\Debug\net9.0\Catalog.API.pdb
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Catalog.API\obj\Debug\net9.0\Catalog.API.genruntimeconfig.cache
 E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Catalog.API\obj\Debug\net9.0\ref\Catalog.API.dll
+E:\formations2026\02-09-DotNet-Microservices\ateliers\Lab4\Lab4Solution\Catalog.API\obj\Debug\net9.0\Catalog.API.sourcelink.json
